@@ -81,5 +81,4 @@ INSERT INTO business_hours (business_id, day, open_time, close_time) VALUES
 
 INSERT INTO appointments (customer_id, business_id, service_id, date, time, notes, status) VALUES
 (4, 1, 1, '2026-12-14', '10:00', 'Short on the sides', 'accepted'),
-(5, 1, 2, '2026-12-14', '11:00', NULL,                 'pending'),
-(4, 2, 3, '2026-12-15', '07:00', 'First session',      'pending');
+(5, 1, 2, '2026-12-14', '11:00', NULL,                 'pending');
