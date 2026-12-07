@@ -121,3 +121,4 @@ input[type="submit"] { width: auto; }
 .box h2 { margin-top: 0; }
 input[type="date"], input[type="time"] { color-scheme: dark; }
 table { margin-bottom: 20px; }
+td form { display: inline; }
