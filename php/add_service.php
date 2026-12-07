@@ -1,4 +1,3 @@
-
 <?php
 
 require "config.php"; // database connection and session
@@ -17,7 +16,7 @@ if (empty($name) || strlen($name) > 100 ||
     $minutes > 1440 || $minutes != (int)$minutes ||
     !is_numeric($price) || $price < 0 ||
     $price > 9999.99) {
-    go("../owner.html?error=invalid");
+    go("../owner.php?error=svcinvalid");
 }
 
 // find the business belonging to the owner
@@ -32,7 +31,7 @@ $result = $stmt->get_result();
 
 // check if owner has exactly one business
 if ($result->num_rows != 1) {
-    go("../owner.html?error=business");
+    go("../owner.php?error=business");
 }
 
 $row = $result->fetch_assoc();
@@ -48,5 +47,5 @@ $stmt->bind_param("isid", $business, $name, $minutes, $price);
 $stmt->execute();
 
 // redirect owner to dashboard
-go("../owner.html");
+go("../owner.php");
 ?>
