@@ -36,9 +36,22 @@ The full script with sample data is in [`database/queue_db.sql`](database/queue_
 
 Database settings are in `php/config.php` (MAMP defaults).
 
+## Demo logins
+Every sample account uses the password **`queue1234`**.
+
+| Role | Email | What to try |
+|------|-------|-------------|
+| Customer | josh@email.com | Book a service, see it in My Bookings, cancel it |
+| Business owner | robert@fadeco.com | Accept / decline / complete bookings, add a service, save hours |
+| Business owner (pending) | chima@fitzone.com | Business waits for admin approval |
+| Admin | admin@queue.com | Approve FitZone Gym, suspend / restore users |
+
+You can also sign up a new customer or owner. A new owner sets up their
+business, and it shows on Home after the admin approves it.
+
 ## Status
 - [x] Plan, wireframes and page design
 - [x] Web pages (HTML, CSS, JavaScript)
 - [x] Database design and SQL
-- [ ] Connect pages to the database (PHP + sessions)
+- [x] Connect pages to the database (PHP + sessions)
 - [ ] Final presentation
