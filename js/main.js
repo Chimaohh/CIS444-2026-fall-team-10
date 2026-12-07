@@ -223,3 +223,30 @@ function toggleUser( button )
       button.innerHTML = "Suspend";
    }
 }
+
+// ---------- Error messages from PHP ----------
+// The PHP files send the user back with ?error=... in the address.
+// Show a message in the right box on the page.
+function showServerError()
+{
+   var messages = {
+      login:     [ "loginError",   "Wrong email or password, or please log in first." ],
+      suspended: [ "loginError",   "This account is suspended. Contact the admin." ],
+      signup:    [ "signupError",  "Please fill in every field (password at least 8 characters)." ],
+      exists:    [ "signupError",  "An account with that email already exists." ],
+      invalid:   [ "bookError",    "Please pick a service, date and time." ],
+      service:   [ "bookError",    "That service is not available at this business." ],
+      svcinvalid:[ "serviceError", "Please enter a name, minutes (5 or more) and a price." ],
+      business:  [ "serviceError", "Your business needs to be set up first." ]
+   };
+   var code = new URLSearchParams( window.location.search ).get( "error" );
+
+   if ( code !== null && messages[ code ] !== undefined )
+   {
+      var box = document.getElementById( messages[ code ][ 0 ] );
+      if ( box !== null )
+         box.innerHTML = messages[ code ][ 1 ];
+   }
+}
+
+window.addEventListener( "DOMContentLoaded", showServerError );
