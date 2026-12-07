@@ -2,5 +2,5 @@
 // Log Out
 require "config.php";
 session_destroy();
-go("../index.html");
+go("../index.php");
 ?>
