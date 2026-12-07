@@ -56,13 +56,14 @@ CREATE TABLE appointments (
   FOREIGN KEY (service_id)  REFERENCES services(service_id) ON DELETE CASCADE
 );
 
--- Sample data (passwords would be stored with password_hash() in PHP)
+-- Sample data. Every sample account's password is: queue1234
+-- (stored as a password_hash() value, like real sign-ups)
 INSERT INTO users (role, name, email, password) VALUES
-('admin',    'Ethan Delacruz',  'admin@queue.com',   'hash_admin'),
-('owner',    'Robert Dollete',  'robert@fadeco.com', 'hash_rob'),
-('owner',    'Chima Ohaechesi', 'chima@fitzone.com', 'hash_chima'),
-('customer', 'Joshua Clemens',  'josh@email.com',    'hash_josh'),
-('customer', 'Maria Lopez',     'maria@email.com',   'hash_maria');
+('admin',    'Ethan Delacruz',  'admin@queue.com',   '$2y$10$BUKixMcWKpHyrdtX/0zHNeLCGnexXPInVNMERDV/Cd3FJCCd66SFq'),
+('owner',    'Robert Dollete',  'robert@fadeco.com', '$2y$10$BUKixMcWKpHyrdtX/0zHNeLCGnexXPInVNMERDV/Cd3FJCCd66SFq'),
+('owner',    'Chima Ohaechesi', 'chima@fitzone.com', '$2y$10$BUKixMcWKpHyrdtX/0zHNeLCGnexXPInVNMERDV/Cd3FJCCd66SFq'),
+('customer', 'Joshua Clemens',  'josh@email.com',    '$2y$10$BUKixMcWKpHyrdtX/0zHNeLCGnexXPInVNMERDV/Cd3FJCCd66SFq'),
+('customer', 'Maria Lopez',     'maria@email.com',   '$2y$10$BUKixMcWKpHyrdtX/0zHNeLCGnexXPInVNMERDV/Cd3FJCCd66SFq');
 
 INSERT INTO businesses (owner_id, name, category, address, status) VALUES
 (2, 'Fade Co. Barbershop', 'Barbershop', '120 Main St, San Marcos', 'approved'),
@@ -79,6 +80,6 @@ INSERT INTO business_hours (business_id, day, open_time, close_time) VALUES
 (2, 'Mon', '06:00', '21:00');
 
 INSERT INTO appointments (customer_id, business_id, service_id, date, time, notes, status) VALUES
-(4, 1, 1, '2026-12-01', '10:00', 'Short on the sides', 'accepted'),
-(5, 1, 2, '2026-12-01', '11:00', NULL,                 'pending'),
-(4, 2, 3, '2026-12-02', '07:00', 'First session',      'pending');
+(4, 1, 1, '2026-12-14', '10:00', 'Short on the sides', 'accepted'),
+(5, 1, 2, '2026-12-14', '11:00', NULL,                 'pending'),
+(4, 2, 3, '2026-12-15', '07:00', 'First session',      'pending');
